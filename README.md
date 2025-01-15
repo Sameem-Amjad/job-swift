@@ -36,6 +36,21 @@ Our mission is to help you land the perfect job, saving time and effort while ma
 
 ---
 
+---
+
+## **Getting Started**
+
+### **Prerequisites**
+- Node.js (v14+)
+- Firebase account and credentials
+- Python (v3.8+ for AI integration)
+
+### **Installation**
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/job-swift.git
+   cd job-swift
+
 ## 📂 **Project Structure**  
 ```plaintext
 JobSwift/
@@ -58,17 +73,4 @@ JobSwift/
 │   └── models/             # AI/ML models
 └── README.md               # Project documentation
 
----
 
-## **Getting Started**
-
-### **Prerequisites**
-- Node.js (v14+)
-- Firebase account and credentials
-- Python (v3.8+ for AI integration)
-
-### **Installation**
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/job-swift.git
-   cd job-swift
