@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎯 **Job Swift**  
+**Revolutionizing the Job Search Process with AI and Automation!**  
 
-## Getting Started
+---
 
-First, run the development server:
+## 🚀 **Overview**  
+**Job Swift** is an innovative platform designed to simplify and streamline the job search and application process. With advanced AI integration, Job Swift delivers:  
+- 📋 Personalized job recommendations.  
+- 📄 Effortless resume management.  
+- 🔄 Automated job applications.  
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Our mission is to help you land the perfect job, saving time and effort while maximizing opportunities.  
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ **Key Features**  
+- **🔍 Job Recommendations**  
+  Personalized suggestions based on your skills, experience, and preferences using AI-powered algorithms.  
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **📂 Resume Uploads**  
+  Easily store and manage resumes with AI-driven analysis to match job criteria.  
 
-## Learn More
+- **💳 Subscription Management**  
+  Flexible plans with free trials and premium services.  
 
-To learn more about Next.js, take a look at the following resources:
+- **🤖 Auto-Apply Functionality**  
+  Automatically apply to jobs that match your criteria.  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧰 **Tech Stack**  
 
-## Deploy on Vercel
+| **Frontend**            | **Backend**           | **Database** | **AI Integration** |
+|--------------------------|-----------------------|--------------|---------------------|
+| Next.js      | Node.js (Express)    | Firebase     | Python             |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📂 **Project Structure**  
+```plaintext
+JobSwift/
+├── frontend/               # Frontend application
+│   ├── public/             # Static assets
+│   ├── src/
+│   │   ├── components/     # Reusable components
+│   │   ├── pages/          # Next.js pages views
+│   │   ├── services/       # API integration
+│   │   └── styles/         # CSS/SCSS files
+│   └── package.json        # Frontend dependencies
+├── backend/                # Backend server
+│   ├── controllers/        # API logic
+│   ├── routes/             # API endpoints
+│   ├── services/           # Business logic and Firebase interaction
+│   ├── utils/              # Helper functions
+│   └── server.js           # Entry point for the backend server
+├── ai-integration/         # AI-related functionalities
+│   ├── scripts/            # Python scripts for AI functionalities
+│   └── models/             # AI/ML models
+└── README.md               # Project documentation
+
+---
+
+## **Getting Started**
+
+### **Prerequisites**
+- Node.js (v14+)
+- Firebase account and credentials
+- Python (v3.8+ for AI integration)
+
+### **Installation**
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/job-swift.git
+   cd job-swift
