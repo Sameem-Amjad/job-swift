@@ -30,6 +30,7 @@ const VerifyForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    router.push("/")
     console.log("Form Submitted", otp.join(""));
   };
 
