@@ -1,3 +1,4 @@
+// tailwind.config.js
 import type { Config } from "tailwindcss";
 
 export default {
@@ -9,8 +10,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        'custom-blue': '#0575E6',
+      },
+      backgroundImage: {
+        'gradient-top-right': 'radial-gradient(circle at top right, rgba(5, 117, 230, 0.3) 0%, rgba(5, 117, 230, 0) 35%)',
+        'gradient-center': 'radial-gradient(circle at center, rgba(5, 117, 230, 1) 0%, rgba(5, 117, 230, 0) 100%)'
+      },
+      fontFamily: {
+        poppins: ['Poppins', 'sans-serif'],
       },
     },
   },
