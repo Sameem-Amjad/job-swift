@@ -36,14 +36,14 @@ const VerifyForm = () => {
 
   return (
     <div className="w-96 font-poppins p-2">
-      <div className="flex flex-col space-y-2 w-full mb-6">
+      <div className="flex flex-col space-y-2 w-full text-black mb-6">
         <p className="text-2xl font-semibold">Check your mail box</p>
         <p className="font-normal">Verify codes delivered to your inbox.</p>
       </div>
 
       <div className="border mb-6 border-gray-400 w-full"></div>
 
-      <div className="flex flex-col space-y-2">
+      <div className="flex flex-col text-black space-y-2">
         <p className="text-sm font-light">We sent verification codes to</p>
         <p className="text-sm font-medium">{"olivia@proadvisor.com"}</p>
       </div>
@@ -73,7 +73,7 @@ const VerifyForm = () => {
           Continue
         </button>
         <div className="flex items-center space-x-1 justify-center">
-          <p className="text-sm font-light">Didn’t receive the email?</p>
+          <p className="text-sm font-light text-black">Didn’t receive the email?</p>
           <p className="text-sm font-medium text-[#0000F6] cursor-pointer hover:underline">
             Click to resend
           </p>
@@ -83,7 +83,7 @@ const VerifyForm = () => {
       <div className="flex items-center mt-4 justify-center space-x-4 w-full">
           <FaArrowLeft/>
           <p 
-          className="text-sm font-medium cursor-pointer hover:scale-105 transition duration-200"
+          className="text-sm font-medium cursor-pointer text-black hover:scale-105 transition duration-200"
           onClick={() => router.push("/login")}
           >
             Back to Login

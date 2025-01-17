@@ -34,7 +34,7 @@ const SignupForm = () => {
 
   return (
     <div className="w-96 font-poppins p-2">
-      <div className="flex flex-col space-y-2 w-full">
+      <div className="flex flex-col space-y-2 text-black w-full">
         <p className="text-2xl font-semibold">Create an account</p>
         <p className="font-normal">Welcome! Lets create your acount</p>
       </div>
@@ -43,7 +43,7 @@ const SignupForm = () => {
         onSubmit={handleSubmit}
       >
         <div className="mb-4">
-          <label htmlFor="email" className="font-medium block mb-1">
+          <label htmlFor="email" className="text-black font-medium block mb-1">
             Email
           </label>
           <input
@@ -58,7 +58,7 @@ const SignupForm = () => {
           />
         </div>
         <div className="mb-4">
-          <label htmlFor="password" className="font-medium block mb-1">
+          <label htmlFor="password" className="text-black font-medium block mb-1">
             Password
           </label>
           <input
@@ -73,7 +73,7 @@ const SignupForm = () => {
           />
         </div>
         <div className="mb-6">
-          <label htmlFor="password" className="font-medium block mb-1">
+          <label htmlFor="password" className="text-black font-medium block mb-1">
             Confirm Password
           </label>
           <input
@@ -95,7 +95,7 @@ const SignupForm = () => {
           Sign Up
         </button>
         <div className="flex items-center space-x-1 justify-center">
-            <p className="text-sm font-light">I already have an account!</p>
+            <p className="text-sm text-black font-light">I already have an account!</p>
             <p 
             className="text-sm font-medium text-[#0000F6] cursor-pointer hover:underline"
             onClick={() => router.push("/login")}

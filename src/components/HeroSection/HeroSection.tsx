@@ -17,7 +17,7 @@ const HeroSection = () => {
                 />
             </div>
             <div className="flex flex-col space-y-8">
-                <div className="flex-col space-y-2">
+                <div className="flex-col space-y-2 text-black">
                     <p className="text-4xl font-semibold">Land Your <span className="text-custom-blue">Dream Job</span> with Ease!</p>
                     <p className="text-xl">AI-powered job search and auto-apply tool for hassle-free career advancement.</p>               
                 </div>
