@@ -38,7 +38,7 @@ const LoginForm = () => {
 
   return (
     <div className="w-96 font-poppins p-2">
-      <div className="flex flex-col space-y-2 w-full">
+      <div className="flex text-black flex-col space-y-2 w-full">
         <p className="text-2xl font-semibold">Log in to your account</p>
         <p className="font-normal">Welcome back! Please enter your details.</p>
       </div>
@@ -47,7 +47,7 @@ const LoginForm = () => {
         onSubmit={handleSubmit}
       >
         <div className="mb-4">
-          <label htmlFor="email" className="font-medium block mb-1">
+          <label htmlFor="email" className="text-black font-medium block mb-1">
             Email
           </label>
           <input
@@ -62,7 +62,7 @@ const LoginForm = () => {
           />
         </div>
         <div className="mb-2">
-          <label htmlFor="password" className="font-medium block mb-1">
+          <label htmlFor="password" className="text-black font-medium block mb-1">
             Password
           </label>
           <input
@@ -86,8 +86,8 @@ const LoginForm = () => {
           Sign in
         </button>
         <div className="flex items-center space-x-1 justify-center">
-            <p className="text-sm font-light">Don’t have an account?</p>
-            <p className="text-sm font-medium text-[#0000F6] cursor-pointer hover:underline"
+            <p className="text-sm font-light text-black">Don’t have an account?</p>
+            <p className="text-sm font-medium text-custom-blue cursor-pointer hover:underline"
             onClick={() => router.push("/signup")}
             >Sign up</p>
 
