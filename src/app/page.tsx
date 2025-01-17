@@ -1,4 +1,7 @@
+import CareerMatch from "@/components/CareerMatch/CareerMatch";
+import Footer from "@/components/Footer/Footer";
 import HeroSection from "@/components/HeroSection/HeroSection";
+import Reviews from "@/components/Reviews/Reviews";
 import Steps from "@/components/Steps/Steps";
 import Images from "@/constants/Images";
 import { FaArrowDown } from "react-icons/fa6";
@@ -26,6 +29,9 @@ export default function Home() {
       </div>
 
       <Steps/>
+      <CareerMatch/>
+      <Reviews/>
+      <Footer/>
     </div>
     </>
   );

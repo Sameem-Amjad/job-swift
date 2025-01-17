@@ -43,7 +43,7 @@ const LoginForm = () => {
         <p className="font-normal">Welcome back! Please enter your details.</p>
       </div>
       <form
-        className="bg-transparent w-full mt-4 max-w-md z-10"
+        className="bg-transparent  w-full mt-4 max-w-md z-10"
         onSubmit={handleSubmit}
       >
         <div className="mb-4">
@@ -54,7 +54,7 @@ const LoginForm = () => {
             type="email"
             id="email"
             name="email" 
-            className="w-full p-2 rounded-xl border font-medium border-gray-400 bg-gray-100 placeholder:text-sm placeholder:text-gray-500 focus:outline-none focus:ring focus:ring-gray-600"
+            className="w-full p-2 rounded-xl transition-all duration-200 border text-black font-medium border-gray-400 bg-gray-100 placeholder:text-sm placeholder:text-gray-500 focus:outline-none focus:ring focus:ring-gray-600"
             placeholder="example@mail.com"
             value={formData.email}
             onChange={handleChange}
@@ -69,7 +69,7 @@ const LoginForm = () => {
             type="password"
             id="password"
             name="password"
-            className="w-full p-2 rounded-xl border font-medium border-gray-400 bg-gray-100 placeholder:text-sm placeholder:text-gray-500 focus:outline-none focus:ring focus:ring-gray-600"
+            className="w-full p-2 rounded-xl border transition-all duration-200 font-medium text-black border-gray-400 bg-gray-100 placeholder:text-sm placeholder:text-gray-500 focus:outline-none focus:ring focus:ring-gray-600"
             placeholder="Enter your password"
             value={formData.password}
             onChange={handleChange}
