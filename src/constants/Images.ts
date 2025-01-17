@@ -8,6 +8,7 @@ const Images: Record<string, string> = {
     bulb: '/images/bulb.svg',
     hero: '/images/heroIllustration.svg',
     userrect: '/images/userrect.svg',
+    careercover: '/images/CareerCover.svg',
     logo: '', 
     banner: '',
     userAvatar: '',

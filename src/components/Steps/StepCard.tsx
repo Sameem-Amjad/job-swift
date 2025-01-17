@@ -2,7 +2,7 @@ import Image from "next/image"
 
 const StepCard = ({stepNumber, step, icon, description}: {stepNumber:number, step:string, icon:string, description:string}) => {
   return (
-    <div className="flex flex-col items-center space-y-4 font-poppins p-2 h-80 w-60">
+    <div className="flex flex-col items-center text-black space-y-4 font-poppins p-2 h-80 w-60">
         <div className="w-24 h-24 flex items-center justify-center rounded-3xl bg-custom-blue">
             <Image
                 src={icon}
