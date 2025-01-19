@@ -4,9 +4,9 @@ import Line from "./Line";
 
 const Steps = () => {
   return (
-    <div className="max-w-screen-lg mx-auto flex items-center lg:mt-12 justify-center p-4 px-12">
-      <div className="flex items-center space-x-4">
-        <div className="flex items-center">
+    <div className="w-full mx-auto flex flex-col lg:flex-row items-center lg:mt-12 justify-center p-4 px-12">
+      <div className="flex items-center justify-center w-full lg:w-1/2 space-x-4">
+        <div className="flex items-center w-1/2">
           <StepCard
             key="step-1"
             stepNumber={1}
@@ -17,7 +17,7 @@ const Steps = () => {
         </div>
         <Line key="line-1" />
 
-        <div className="flex items-center">
+        <div className="flex items-center w-1/2">
           <StepCard
             key="step-2"
             stepNumber={2}
@@ -28,10 +28,13 @@ const Steps = () => {
         </div>
       </div>
 
-      <Line key="line-2" />
+      <div className="hidden lg:flex">
+        <Line key="line-2" />
+      </div>
 
-      <div className="flex items-center space-x-4">
-        <div className="flex items-center">
+
+      <div className="flex w-full items-center justify-center lg:w-1/2 space-x-4">
+        <div className="flex items-center w-1/2">
           <StepCard
             key="step-3"
             stepNumber={3}
@@ -41,7 +44,7 @@ const Steps = () => {
           />
         </div>
         <Line key="line-3" />
-        <div className="flex items-center">
+        <div className="flex items-center w-1/2">
           <StepCard
             key="step-4"
             stepNumber={4}
