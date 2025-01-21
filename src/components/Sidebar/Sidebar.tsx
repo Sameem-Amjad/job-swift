@@ -40,7 +40,6 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
           </button>
         </div>
 
-        {/* Sidebar Links */}
         <ul className="flex flex-col space-y-4 mt-4 px-4">
           <li>
             <Link href="/" className="text-black font-medium" onClick={toggleSidebar}>
@@ -58,7 +57,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
             </Link>
           </li>
           <li>
-            <Link href="/" className="text-black font-medium" onClick={toggleSidebar}>
+            <Link href="/upload-resume" className="text-black font-medium" onClick={toggleSidebar}>
               Contact
             </Link>
           </li>

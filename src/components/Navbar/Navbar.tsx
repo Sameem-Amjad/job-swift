@@ -59,7 +59,7 @@ const Navbar = () => {
               </Link>
             </li>
             <li>
-              <Link href="/" className="text-black font-medium hover:underline">
+              <Link href="/upload-resume" className="text-black font-medium hover:underline">
                 Contact
               </Link>
             </li>

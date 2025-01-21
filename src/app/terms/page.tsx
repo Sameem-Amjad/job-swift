@@ -2,7 +2,7 @@
 function Terms() {
 
   return (
-    <div className="min-h-screen text-black w-full mx-auto  font-poppins bg-gradient-top-right pt-24">
+    <div className="min-h-screen text-black w-full mx-auto  font-poppins bg-gradient-top-right pt-24 mb-36">
       <div className="max-w-screen-lg flex mx-auto items-center py-12 justify-center w-full ">
         <p className="text-3xl font-bold text-center">Terms and Conditions</p>
       </div>

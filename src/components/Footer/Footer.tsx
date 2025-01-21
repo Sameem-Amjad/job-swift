@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <div className='flex items-center mx-auto font-poppins w-full'>
         <div className="w-full flex flex-col justify-between text-black border-t-2 h-[30vh] lg:h-[70vh] border-black bg-[#F6F6F6] lg:mt-40 p-2 lg:px-24">
-            <div className="flex items-center w-full mt-12 lg:mt-24">
+            <div className="flex items-center max-w-screen-xl mx-auto w-full mt-12 lg:mt-24">
                 <div className="flex flex-col space-y-1 lg:space-y-3 w-3/5">
                     <p className="text-[7px] lg:text-xl font-semibold">Empowering job seekers with tools to simplify your career journey, from resume matching to seamless applications.</p>
                     <p className="text-[7px] lg:text-lg font-medium">Jobswift, 2023.</p>
@@ -20,7 +20,7 @@ const Footer = () => {
 
 
             </div>
-            <div className="flex items-center text-black justify-between p-2">
+            <div className="flex items-center max-w-screen-xl mx-auto w-full text-black justify-between p-2">
                 <p className="text-xs lg:text-sm ">© 2023 Jobswift</p>
                 <p className="text-xs lg:text-sm ">Terms of Service</p>
             </div>
