@@ -5,12 +5,11 @@ import CareerCard from "./CareerCard";
 const CareerMatch = () => {
   return (
     <div className="min-h-screen w-full max-w-screen-xl px-4 py-4 font-poppins mx-auto">
-      {/* Title */}
+
       <div className="w-full flex items-center justify-center">
-        <p className="text-4xl text-black font-semibold">Why Choose CareerMatch?</p>
+        <p className="text-2xl lg:text-4xl text-black font-semibold">Why Choose CareerMatch?</p>
       </div>
 
-      {/* Career Cards */}
       <div className="flex flex-wrap items-center justify-center gap-8 mt-12">
         <CareerCard
           title="Resume Upload & AI Job Matching"
@@ -40,8 +39,8 @@ const CareerMatch = () => {
 
         <div className="w-full lg:w-2/5 flex flex-col">
 
-          <div className="flex flex-col space-y-4 mb-4">
-            <p className="text-4xl font-bold text-black">
+          <div className="flex flex-col mt-20 lg:mt-0 space-y-4 mb-4">
+            <p className="text-4xl font-medium lg:font-bold text-black">
               Find your dream job with AI-powered resume analysis and tailored job matches.
             </p>
             <p className="text-lg text-gray-500">
@@ -52,7 +51,6 @@ const CareerMatch = () => {
             </p>
           </div>
 
-          {/* Feature 1 */}
           <div className="flex flex-col space-y-4 mb-16">
             <div className="w-16 h-16 flex items-center justify-center rounded-full bg-gray-300">
               <p className="text-2xl text-black font-medium">1</p>
@@ -63,7 +61,6 @@ const CareerMatch = () => {
             </p>
           </div>
 
-          {/* Feature 2 */}
           <div className="flex flex-col space-y-4">
             <div className="w-16 h-16 flex items-center justify-center rounded-full bg-gray-300">
               <p className="text-2xl text-black font-medium">2</p>

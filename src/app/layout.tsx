@@ -3,6 +3,7 @@ import "./globals.css";
 import { ReactNode } from 'react'; 
 import { Metadata } from "next";
 import NavbarWrapper from "@/components/Navbar/NavbarWrapper";
+import FooterWrapper from "@/components/Footer/FooterWrapper";
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -16,9 +17,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
-      <body className="bg-gray-50">
+      <body className="bg-white">
         <NavbarWrapper />
         <main className="min-h-screen">{children}</main>
+        <FooterWrapper/>
       </body>
     </html>
   );
