@@ -8,11 +8,11 @@ function Terms() {
       </div>
 
       <div className="flex flex-col text-lg max-w-screen-lg leading-7 p-2 mx-auto space-y-4">
-        <p className="">Welcome to Jobswift! By using our platform, you agree to the following terms and conditions. Please take the time to read them thoroughly to ensure a complete understanding of your rights and responsibilities.</p>
+        <p className="">Welcome to Careerseal! By using our platform, you agree to the following terms and conditions. Please take the time to read them thoroughly to ensure a complete understanding of your rights and responsibilities.</p>
         <div className="flex flex-col space-x-2">
           <p className="font-semibold">
           1. Acceptance of Terms</p>
-          <p>By accessing or using Jobswift (referred to as &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) services, you acknowledge and agree to comply with these Terms and Conditions. If you do not agree with any part of these terms, you should immediately stop using our platform.</p>
+          <p>By accessing or using Careerseal (referred to as &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) services, you acknowledge and agree to comply with these Terms and Conditions. If you do not agree with any part of these terms, you should immediately stop using our platform.</p>
         </div>
         <div className="flex flex-col space-x-2">
           <p className="font-semibold">
@@ -91,13 +91,13 @@ function Terms() {
         <div className="flex flex-col space-x-2">
           <p className="font-semibold">
           6. Intellectual Property</p>
-          <p>All content on our platform, including but not limited to logos, trademarks, text, images, graphics, and software, is the property of Jobswift and is protected by copyright and other intellectual property laws. You agree not to copy, distribute, or use any content from the platform without our explicit permission.</p>
+          <p>All content on our platform, including but not limited to logos, trademarks, text, images, graphics, and software, is the property of Careerseal and is protected by copyright and other intellectual property laws. You agree not to copy, distribute, or use any content from the platform without our explicit permission.</p>
           
         </div>
         <div className="flex flex-col space-x-2">
           <p className="font-semibold">
           7. Limitation of Liability</p>
-          <p>Jobswift will make reasonable efforts to ensure that the platform functions smoothly, but we do not guarantee the availability or accuracy of job listings. We are not liable for any errors, interruptions, or malfunctions that may occur while using the platform. You agree that Jobswift is not responsible for any loss or damage arising from.</p>
+          <p>Careerseal will make reasonable efforts to ensure that the platform functions smoothly, but we do not guarantee the availability or accuracy of job listings. We are not liable for any errors, interruptions, or malfunctions that may occur while using the platform. You agree that Careerseal is not responsible for any loss or damage arising from.</p>
           
         </div>
 

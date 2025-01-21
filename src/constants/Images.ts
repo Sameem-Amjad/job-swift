@@ -12,6 +12,7 @@ const Images: Record<string, string> = {
     jobsticker: '/images/jobsticker.svg',
     bluetick: '/images/bluetick.svg',
     avatarcover: '/images/cover.svg',
+    profile: '/images/profile.jpg',
     logo: '', 
     banner: '',
     userAvatar: '',
