@@ -18,8 +18,8 @@ function Pricing() {
             )
             }
         </div>
-        <div className='flex w-full flex-col items-center justify-center space-y-4 text-black mt-32 p-4 font-poppins mx-auto lg:px-36'>
-      <p className="text-2xl lg:text-4xl font-bold">Start Your Free Trial Today!</p>
+        <div className='flex w-full flex-col items-center justify-center space-y-4 text-black mt-16 py-16 p-4 font-poppins mx-auto lg:px-36'>
+      <p className="text-2xl lg:text-6xl font-bold">Start Your Free Trial Today!</p>
       <p className="text-sm lg:text-4xl font-medium text-center">Enjoy <span className="text-custom-blue"> 3 days </span> of full access before committing to a plan that works for you.</p>
       <div className="flex flex-col items-center w-full text-xs lg:text-xl py-8 space-y-6">
         <button

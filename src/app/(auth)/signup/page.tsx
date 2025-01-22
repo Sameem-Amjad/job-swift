@@ -24,7 +24,7 @@ export default function Signup() {
           />
         </div>
 
-        <div className="flex w-full justify-center items-center p-4 sm:p-8 mt-4 sm:w-1/2">
+        <div className="flex w-full justify-center items-center sm:p-8 sm:w-1/2">
           <SignupForm />
         </div>
 
