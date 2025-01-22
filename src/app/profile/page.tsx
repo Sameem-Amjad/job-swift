@@ -37,7 +37,7 @@ function Profile() {
     username !== originalData.username || email !== originalData.email;
 
   return (
-    <div className="min-h-screen font-poppins text-black bg-gradient-top-right mb-16 lg:mb-0">
+    <div className="min-h-screen font-poppins text-black bg-gradient-top-right mb-16">
       <div className="max-w-screen-xl mx-auto pt-28 p-4">
         <div className="max-w-screen-md w-full mx-auto">
           <p className="text-3xl font-bold text-center">Profile</p>

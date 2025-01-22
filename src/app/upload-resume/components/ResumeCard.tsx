@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { FaLock } from "react-icons/fa";
 import DropdownInput from "./DropdownInput";
 
 const ResumeCard: React.FC = () => {
   const [industry, setIndustry] = useState<string>("google");
   const [region, setRegion] = useState<string>("Uk");
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleIndustryChange = (value: string) => {
     setIndustry(value);
@@ -16,6 +17,19 @@ const ResumeCard: React.FC = () => {
   const handleRegionChange = (value: string) => {
     setRegion(value);
     console.log("Selected Region:", value);
+  };
+
+  const handleFileUpload = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click(); 
+    }
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      console.log("Selected File:", file.name);
+    }
   };
 
   return (
@@ -28,9 +42,19 @@ const ResumeCard: React.FC = () => {
               Drop your resume here or choose a file. PDF & DOCX only. Max 2MB
               file size.
             </p>
-            <button className="p-2 bg-custom-blue rounded-full text-sm hover:scale-95 transition duration-200 text-white w-44">
+            <button
+              onClick={handleFileUpload}
+              className="p-2 bg-custom-blue rounded-full text-sm hover:scale-95 transition duration-200 text-white w-44"
+            >
               Upload Your Resume
             </button>
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileChange}
+              accept=".pdf,.docx"
+              style={{ display: "none" }} // Hidden input
+            />
             <p className="text-xs text-gray-700 flex w-full items-center justify-center font-semibold space-x-2">
               <FaLock />
               <span> Privacy Guaranteed </span>
@@ -52,9 +76,8 @@ const ResumeCard: React.FC = () => {
           onSelect={handleRegionChange}
         />
         <button className="p-2 py-4 mt-12 bg-custom-blue rounded-full text-sm hover:bg-opacity-80 transition duration-200 text-white w-full">
-              Search
+          Search
         </button>
-        
       </div>
     </div>
   );

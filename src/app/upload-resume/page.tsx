@@ -18,7 +18,9 @@ function Pricing() {
                 <p className="text-3xl font-bold text-center">Upload Your Resume and Discover Tailored Opportunities!</p>
                 <p className="text-lg font-normal text-center text-gray-600">Our AI-driven tool connects your skills and experience with personalized job matches in seconds.</p>
             </div>
-            <ResumeCard/>
+            <div className="pt-4 lg:pt-10 w-full mx-auto">
+              <ResumeCard/>
+            </div>
             <div className="flex flex-col w-full items-center space-y-10 justify-center pt-10">
               <p className="text-3xl font-bold text-center">Job Listings</p>
               <JobCard

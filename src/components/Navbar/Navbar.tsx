@@ -9,6 +9,7 @@ import { IoPersonOutline } from "react-icons/io5";
 import { MdOutlineBookmarkBorder } from "react-icons/md";
 import { IoBriefcaseOutline } from "react-icons/io5";
 import { TbLogout } from "react-icons/tb";
+import Navigator from "./Navigator";
 
 
 
@@ -33,8 +34,20 @@ const Navbar = () => {
   };
 
   useEffect(() => {
+    const checkLoggedIn = () => {
+      if (
+        pathname.includes("/upload-resume") ||
+        pathname.includes("/saved") ||
+        pathname.includes("/history") ||
+        pathname.includes("/profile")
+      ) {
+        setLoggedIn(true);
+      } else {
+        setLoggedIn(false);
+      }
+    };
     checkLoggedIn();
-  }, [pathname]);
+  }, [checkLoggedIn, pathname]);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -77,38 +90,7 @@ const Navbar = () => {
           <div className="font-semibold ml-4 flex-1 text-black text-xl">
             <Link href="/">Careerseal</Link>
           </div>
-
-          <ul className="hidden lg:flex flex-1 space-x-4 justify-center">
-            <li>
-              <Link href="/" className="text-black font-medium hover:underline">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/pricing"
-                className="text-black font-medium hover:underline"
-              >
-                Pricing
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/terms"
-                className="text-black font-medium hover:underline"
-              >
-                Terms
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/upload-resume"
-                className="text-black font-medium hover:underline"
-              >
-                Contact
-              </Link>
-            </li>
-          </ul>
+          <Navigator/>
 
           <div className="flex flex-1 items-center justify-end space-x-2">
             {loggedIn ? (

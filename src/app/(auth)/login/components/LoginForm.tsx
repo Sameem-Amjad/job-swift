@@ -31,7 +31,7 @@ const LoginForm = () => {
     e.preventDefault();
 
     console.log("Form Submitted", formData);
-    router.push("/login")
+    router.push("/upload-resume")
   };
 
 

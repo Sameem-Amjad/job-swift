@@ -80,11 +80,13 @@ const VerifyForm = () => {
         </div>
       </form>
 
-      <div className="flex items-center mt-4 justify-center space-x-4 w-full">
+      <div 
+      
+      onClick={() => router.push("/login")}
+      className="flex items-center mt-4 text-black transition duration-200 hover:scale-105 cursor-pointer justify-center space-x-4 w-full">
           <FaArrowLeft/>
           <p 
-          className="text-sm font-medium cursor-pointer text-black hover:scale-105 transition duration-200"
-          onClick={() => router.push("/login")}
+          className="text-sm font-medium"
           >
             Back to Login
           </p>
