@@ -3,7 +3,11 @@
 import Images from "@/constants/Images";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Cookies from "js-cookie";
+import useSignup from "@/hooks/auth/useSignup";
+import useGetUserDetails from "@/hooks/auth/useGetMyDetails";
+import { getToken } from "@/config/toke";
 
 interface FormData {
   email: string;
@@ -19,6 +23,10 @@ const SignupForm = () => {
     confirmPassword: "",
   });
 
+  const { data, isLoading, isError, error, refetch } = useSignup(formData);
+  
+  const { data: myData, isLoading: myLoading } = useGetUserDetails(getToken() || "");
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -27,14 +35,41 @@ const SignupForm = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.push("/verify/1");
-    console.log("Form Submitted", formData);
+
+    await refetch();
+
+    
   };
 
+  useEffect(()=>{
+    
+    if (data?.token && !isLoading) {
+      Cookies.set('token', data.token, { expires: 7 });
+      router.push(`/verify/${data.user.id}`)
+    } else {
+      console.log("Token is missing in the signup response.");
+    }
+  },[data, isLoading, router])
+
+  useEffect(()=>{
+
+    if(!myLoading){
+      if(getToken()){
+        if(myData?.user.isVerified){
+          router.push('/upload-resume')
+        }
+        else{
+          router.push(`/verify/${myData?.user._id}`)
+        }
+      }
+    }
+  },[myData, myLoading, router])
+
+
   const handleGoogleSignIn = () => {
-    console.log("Google Sign-In clicked");
+    console.log("google sign in");
   };
 
   return (
@@ -96,12 +131,14 @@ const SignupForm = () => {
         <button
           type="submit"
           className="w-full mb-4 py-4 bg-[#0575E6] text-white rounded-full hover:scale-95 transition duration-200"
+          disabled={isLoading}
         >
-          Sign Up
+          {isLoading ? 'Signing up...' : 'Sign Up'}
         </button>
 
-        <div className="w-full flex items-center justify-center">
+        {isError && <p className="text-red-500">{error?.message}</p>} {/* Display error message */}
 
+        <div className="w-full flex items-center justify-center">
           <button
             type="button"
             onClick={handleGoogleSignIn}
@@ -116,7 +153,6 @@ const SignupForm = () => {
             />
           </button>
         </div>
-
 
         <div className="flex items-center space-x-1 justify-center">
           <p className="text-sm text-black font-light">

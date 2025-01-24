@@ -1,7 +1,10 @@
 "use client";
-
+import useLogin from "@/hooks/auth/useLogin";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Cookies from "js-cookie";
+import { getToken } from "@/config/toke";
+import useGetUserDetails from "@/hooks/auth/useGetMyDetails";
 
 interface FormData {
   email: string;
@@ -9,15 +12,14 @@ interface FormData {
 }
 
 const LoginForm = () => {
-
   const router = useRouter();
-  
   const [formData, setFormData] = useState<FormData>({
     email: "",
     password: "",
   });
 
-
+  const { data, isLoading, isError, error, refetch } = useLogin(formData);
+  const { data: myData, isLoading: myLoading } = useGetUserDetails(getToken() || "");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -27,13 +29,43 @@ const LoginForm = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
 
-    console.log("Form Submitted", formData);
-    router.push("/upload-resume")
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await refetch();
+    if (data?.token) {
+      Cookies.set('token', data.token, { expires: 7 });
+      router.push("/upload-resume")
+
+    } else {
+      console.log("Token is missing in the login response.");
+    }
   };
 
+  useEffect(()=>{
+    if (data?.token && ! isLoading) {
+      Cookies.set('token', data.token, { expires: 7 });
+      router.push("/upload-resume")
+
+    } else {
+      console.log("Token is missing in the login response.");
+    }
+  },[data, router, isLoading])
+
+  useEffect(()=>{
+
+    if(!myLoading){
+      if(getToken()){
+        if(myData?.user.isVerified){
+          router.push('/upload-resume')
+        }
+        else{
+          router.push(`/verify/${myData?.user._id}`)
+        }
+      }
+    }
+  },[myData,router,myLoading])
 
 
   return (
@@ -43,7 +75,7 @@ const LoginForm = () => {
         <p className="font-normal">Welcome back! Please enter your details.</p>
       </div>
       <form
-        className="bg-transparent  w-full mt-4 max-w-md z-10"
+        className="bg-transparent w-full mt-4 max-w-md z-10"
         onSubmit={handleSubmit}
       >
         <div className="mb-4">
@@ -53,7 +85,7 @@ const LoginForm = () => {
           <input
             type="email"
             id="email"
-            name="email" 
+            name="email"
             className="w-full p-2 rounded-xl transition-all duration-200 border text-black font-medium border-gray-400 bg-gray-100 placeholder:text-sm placeholder:text-gray-500 focus:outline-none focus:ring focus:ring-gray-600"
             placeholder="example@mail.com"
             value={formData.email}
@@ -77,20 +109,21 @@ const LoginForm = () => {
           />
         </div>
         <div className="flex w-full flex-row-reverse mb-4">
-            <p className="text-sm font-medium cursor-pointer hover:underline text-[#0000F6]">Forgot password?</p>
+          <p className="text-sm font-medium cursor-pointer hover:underline text-[#0000F6]">Forgot password?</p>
         </div>
         <button
           type="submit"
           className="w-full mb-4 py-4 bg-[#0575E6] text-white rounded-full hover:scale-95 transition duration-200"
+          disabled={isLoading} 
         >
-          Sign in
+          {isLoading ? 'Signing in...' : 'Sign in'}
         </button>
+        {isError && <p className="text-red-500">{error?.message}</p>}
         <div className="flex items-center space-x-1 justify-center">
-            <p className="text-sm font-light text-black">Don’t have an account?</p>
-            <p className="text-sm font-medium text-custom-blue cursor-pointer hover:underline"
+          <p className="text-sm font-light text-black">Don’t have an account?</p>
+          <p className="text-sm font-medium text-custom-blue cursor-pointer hover:underline"
             onClick={() => router.push("/signup")}
-            >Sign up</p>
-
+          >Sign up</p>
         </div>
       </form>
     </div>

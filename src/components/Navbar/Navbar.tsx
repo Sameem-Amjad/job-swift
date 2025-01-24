@@ -10,28 +10,17 @@ import { MdOutlineBookmarkBorder } from "react-icons/md";
 import { IoBriefcaseOutline } from "react-icons/io5";
 import { TbLogout } from "react-icons/tb";
 import Navigator from "./Navigator";
-
-
+import useLogout from "@/hooks/auth/useLogout";
 
 const Navbar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const { logout } = useLogout()
   const router = useRouter();
   const pathname = usePathname();
 
-  const checkLoggedIn = () => {
-    if (
-      pathname.includes("/upload-resume") ||
-      pathname.includes("/saved") ||
-      pathname.includes("/history") ||
-      pathname.includes("/profile")
-    ) {
-      setLoggedIn(true);
-    } else {
-      setLoggedIn(false);
-    }
-  };
+  
 
   useEffect(() => {
     const checkLoggedIn = () => {
@@ -47,7 +36,7 @@ const Navbar = () => {
       }
     };
     checkLoggedIn();
-  }, [checkLoggedIn, pathname]);
+  }, [pathname]);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -130,7 +119,7 @@ const Navbar = () => {
                         </li>
                         <li
                           className="px-4 py-2 flex items-center hover:bg-gray-100 cursor-pointer"
-                          onClick={() => router.push("/login")}
+                          onClick={() => logout()}
                         >
                           <TbLogout/> <span className="ml-2">Logout</span>
                         </li>

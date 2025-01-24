@@ -1,0 +1,54 @@
+inventory
+    raw materials -aka- inspected-purchase-orders
+    production products -aka-  inspected-production-batch
+
+categories --> done
+    raw material categories
+    production categories
+
+quote -> sale quote --> done
+    |
+orders -- done
+    sale quote ==> sale order -aka- driverOrders 
+    purchase order
+        |
+inspections -- done 
+    purchaes order -moves to-> purchaseOrderInspection -aka- inspected raw materials 
+    ?? productionInspection -aka- production materials 
+    |
+production -move raw material to production and create-> production batch -send batch for inspection-> --> done
+
+
+users --> done
+    employees
+    customers
+
+                                                     |->fail=>upload report
+purchase-order->accepted->purchase-order-inspection -|
+                                                     |->pass
+
+
+quote->->accepted->sale-order->delivey-guy-scans and go to deliver and update the status |->unpaid
+                                                                                         |->paid
+
+
+production->start->inspected-purchase-orders->end->inspectoin-produciton
+
+
+quote shipping address same or not coz have to show in sale order
+
+
+flow & apis
+vendors/customers
+    transacions in finance customers
+    purchase history
+
+
+storage / driver
+    SHOW ALL pending orders
+    change the status to in transit
+    go to custoemr and scan the customer code
+
+
+when moving to production we need 4 qr scans and one category selection then there will be 
+a production batch

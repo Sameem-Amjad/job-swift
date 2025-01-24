@@ -1,0 +1,48 @@
+{
+  "name": "dome-water",
+  "version": "1.0.0",
+  "main": "./src/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node --max-old-space-size=4096 --optimize_for_size --gc-global dist/index.js",
+    "dev": "nodemon --watch src --exec ts-node ./src/index.ts",
+    "watch": "tsc -w"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.4.5",
+    "express-mongo-sanitize": "^2.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.4.5",
+    "nodemailer": "^6.9.16",
+    "nodemon": "^3.1.4",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.7.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/mongoose": "^5.11.97",
+    "@types/node": "^22.7.2",
+    "@types/nodemailer": "^6.4.17",
+    "@types/socket.io": "^3.0.2",
+    "@types/supertest": "^6.0.2",
+    "@types/ws": "^8.5.12",
+    "copyfiles": "^2.4.1",
+    "express": "^4.19.2",
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": "20.13.1"
+  }
+}

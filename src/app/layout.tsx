@@ -4,6 +4,7 @@ import { ReactNode } from 'react';
 import { Metadata } from "next";
 import NavbarWrapper from "@/components/Navbar/NavbarWrapper";
 import FooterWrapper from "@/components/Footer/FooterWrapper";
+import AppQueryClientProvider from "@/context/QueryClientProvider";
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -18,9 +19,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body className="bg-white">
-        <NavbarWrapper />
-        <main className="min-h-screen">{children}</main>
-        <FooterWrapper/>
+        <AppQueryClientProvider>
+          <NavbarWrapper />
+          <main className="min-h-screen">{children}</main>
+          <FooterWrapper />
+        </AppQueryClientProvider>
       </body>
     </html>
   );
