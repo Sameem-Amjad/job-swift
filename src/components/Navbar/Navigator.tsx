@@ -42,10 +42,10 @@ export default function Navigator() {
           </Link>
         </li>
         <li>
-          <Link href="/upload-resume" className="hover:underline">
+          <Link href="/contact" className="hover:underline">
             <p
               className={`${
-                pathname === "/upload-resume"
+                pathname === "/contact"
                   ? "font-bold underline"
                   : "font-medium"
               } text-black`}
