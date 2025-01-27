@@ -2,59 +2,41 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
-export default function Navigator() {
+const isActive = (pathname: string, targetPath: string): boolean => pathname === targetPath;
+
+interface NavButtonProps {
+  href: string;
+  label: string; 
+}
+
+const NavButton: React.FC<NavButtonProps> = ({ href, label }) => {
   const pathname = usePathname();
+  const active = isActive(pathname, href);
 
   return (
-    <>
-      <ul className="hidden lg:flex flex-1 space-x-4 justify-center">
-        <li>
-          <Link href="/" className="hover:underline">
-            <p
-              className={`${
-                pathname === "/" ? "font-bold underline" : "font-medium"
-              } text-black`}
-            >
-              Home
-            </p>
-          </Link>
-        </li>
-        <li>
-          <Link href="/pricing" className="hover:underline">
-            <p
-              className={`${
-                pathname === "/pricing" ? "font-bold underline" : "font-medium"
-              } text-black`}
-            >
-              Pricing
-            </p>
-          </Link>
-        </li>
-        <li>
-          <Link href="/terms" className="hover:underline">
-            <p
-              className={`${
-                pathname === "/terms" ? "font-bold underline" : "font-medium"
-              } text-black`}
-            >
-              Terms
-            </p>
-          </Link>
-        </li>
-        <li>
-          <Link href="/upload-resume" className="hover:underline">
-            <p
-              className={`${
-                pathname === "/upload-resume"
-                  ? "font-bold underline"
-                  : "font-medium"
-              } text-black`}
-            >
-              Contact
-            </p>
-          </Link>
-        </li>
-      </ul>
-    </>
+    <li>
+      <Link href={href}>
+        <p
+          className={`${
+            active ? "bg-white rounded-full" : "font-medium hover:underline"
+          }  px-2 py-1 text-black `}
+        >
+          {label}
+        </p>
+      </Link>
+    </li>
   );
-}
+};
+
+const Navigator: React.FC = () => {
+  return (
+    <ul className="hidden lg:flex flex-1 space-x-4 justify-center">
+      <NavButton href="/" label="Home" />
+      <NavButton href="/pricing" label="Pricing" />
+      <NavButton href="/terms" label="Terms" />
+      <NavButton href="/contact" label="Contact" />
+    </ul>
+  );
+};
+
+export default Navigator;

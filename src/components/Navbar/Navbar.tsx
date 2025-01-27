@@ -20,18 +20,6 @@ const Navbar = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const checkLoggedIn = () => {
-    if (
-      pathname.includes("/upload-resume") ||
-      pathname.includes("/saved") ||
-      pathname.includes("/history") ||
-      pathname.includes("/profile")
-    ) {
-      setLoggedIn(true);
-    } else {
-      setLoggedIn(false);
-    }
-  };
 
   useEffect(() => {
     const checkLoggedIn = () => {
@@ -47,7 +35,7 @@ const Navbar = () => {
       }
     };
     checkLoggedIn();
-  }, [checkLoggedIn, pathname]);
+  }, [pathname]);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
