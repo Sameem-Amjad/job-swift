@@ -80,7 +80,7 @@ const Navbar = () => {
               alt="logo"
               width={50}
               height={25}
-              className="object-contain w-36"
+              className="object-contain w-36 cursor-pointer"
               onClick={() => router.push("/")}
             />
           </div>
