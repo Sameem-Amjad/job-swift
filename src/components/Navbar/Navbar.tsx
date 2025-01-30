@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Sidebar from "../Sidebar/Sidebar";
@@ -76,7 +75,14 @@ const Navbar = () => {
           </div>
 
           <div className="font-semibold ml-4 flex-1 text-black text-xl">
-            <Link href="/">Careerseal</Link>
+            <Image
+              src={Images.logo}
+              alt="logo"
+              width={50}
+              height={25}
+              className="object-contain w-36"
+              onClick={() => router.push("/")}
+            />
           </div>
           <Navigator/>
 
@@ -90,7 +96,7 @@ const Navbar = () => {
                     width={16}
                     height={16}
                     onClick={togglePopup}
-                    className="w-8 rounded-full object-contain cursor-pointer hover:scale-95 transition duration-200"
+                    className="w-9 rounded-full object-contain cursor-pointer hover:scale-95 transition duration-200"
                   />
                   {isPopupOpen && (
                     <div

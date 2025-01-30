@@ -52,6 +52,11 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
             </Link>
           </li>
           <li>
+            <Link href="/upload-resume" className="text-black font-medium" onClick={toggleSidebar}>
+              Jobs
+            </Link>
+          </li>
+          <li>
             <Link href="/terms" className="text-black font-medium" onClick={toggleSidebar}>
               Terms
             </Link>

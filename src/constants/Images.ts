@@ -17,7 +17,7 @@ const Images: Record<string, string> = {
     message: '/images/message.svg',
     union: '/images/union.svg',
     description: '/images/description.svg',
-    logo: '', 
+    logo: '/images/logo.svg', 
     banner: '',
     userAvatar: '',
   };
